@@ -65,19 +65,22 @@
 <style>
 /* Layout: header + one row of key numbers, then news (wide, left) beside the route cards (right); one column on phones, news first. */
 :root{
-  --bg:#e6edf1; --card:#ffffff; --ink:#0f2233; --ink-2:#3c4d59; --line:#d3dde3; --chip:#eef3f6;
-  --arc:#d9480f; --arc-soft:#fdebe1; --sg:#c8102e; --up:#2b8a3e; --down:#e03131; --bar:#1971c2;
+  --bg:#f2f2f3; --card:#ffffff; --ink:#1f1f23; --ink-2:#55555c; --line:#dedee2; --chip:#f0f0f2;
+  --arc:#5f2a7a; --arc-soft:#f1eaf5; --sg:#d0202e; --up:#2b8a3e; --down:#d0202e; --bar:#6d3a8a;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:Barlow,system-ui,-apple-system,sans-serif;
   --f-data:"JetBrains Mono",ui-monospace,Menlo,monospace;
   --z:1;
+  --sea:#e1e1e4; --land:#f7f7f8; --china:#ffffff; --edge:#b9b9bf; --panel:rgba(255,255,255,.93); --arc-dim:#c2b3cb; --chip-on:#5f2a7a; --chip-on-ink:#ffffff; --border-region:#4b4b52; --border-prov:#a4a4ac; --shadow:0 10px 40px rgba(20,20,24,.12);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#08131c; --card:#0f1f2b; --ink:#e7eef3; --ink-2:#b0c0cb; --line:#223a4a; --chip:#172b39;
-  --arc:#ffb547; --arc-soft:#3a2c14; --sg:#ff5364; --up:#69db7c; --down:#ff6b6b; --bar:#4dabf7; color-scheme:dark}}
+  --bg:#111113; --card:#1a1a1e; --ink:#f1f1f3; --ink-2:#b3b3ba; --line:#2d2d33; --chip:#242429; --sea:#111113; --land:#1c1c20; --china:#303036; --edge:#45454c; --panel:rgba(24,24,28,.9); --arc-dim:#55456a; --chip-on:#b78ad6; --chip-on-ink:#111113; --border-region:#b0b0b8; --border-prov:#7a7a84; --shadow:0 10px 40px rgba(0,0,0,.5);
+  --arc:#b78ad6; --arc-soft:#2b2333; --sg:#ff4b55; --up:#69db7c; --down:#ff6b6b; --bar:#9c74c4; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#08131c; --card:#0f1f2b; --ink:#e7eef3; --ink-2:#b0c0cb; --line:#223a4a; --chip:#172b39;
-  --arc:#ffb547; --arc-soft:#3a2c14; --sg:#ff5364; --up:#69db7c; --down:#ff6b6b; --bar:#4dabf7; color-scheme:dark}
+  --bg:#111113; --card:#1a1a1e; --ink:#f1f1f3; --ink-2:#b3b3ba; --line:#2d2d33; --chip:#242429; --sea:#111113; --land:#1c1c20; --china:#303036; --edge:#45454c; --panel:rgba(24,24,28,.9); --arc-dim:#55456a; --chip-on:#b78ad6; --chip-on-ink:#111113; --border-region:#b0b0b8; --border-prov:#7a7a84; --shadow:0 10px 40px rgba(0,0,0,.5);
+  --arc:#b78ad6; --arc-soft:#2b2333; --sg:#ff4b55; --up:#69db7c; --down:#ff6b6b; --bar:#9c74c4; color-scheme:dark}
+/* thin purple + red band along the top of the page (Changi-style accent, 2026-12-04) */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(90deg,#5f2a7a 0 82%,#d0202e 82%)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body)}
 .wrap{max-width:1280px;margin:0 auto;padding-inline:20px;padding-block:20px 40px;zoom:var(--z)}
@@ -278,8 +281,27 @@ a.cl:hover{color:var(--arc);border-bottom-color:var(--arc)}
 .shot-b svg{width:16px;height:16px}
 .shot-b:hover{border-color:var(--arc);color:var(--arc)}
 #shot[hidden]{display:none}
+/* expand a card: opens it on its own, bigger, over the page (2026-12-04) */
+.exp-b{flex:none;display:inline-flex;align-items:center;gap:6px;font:600 11.7px var(--f-body);padding:5.4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer}
+.exp-b svg{width:14.4px;height:14.4px}
+.exp-b i{font-style:normal;display:inline-flex}
+.exp-b{padding:5.4px}
+.exp-b:hover{border-color:var(--arc);color:var(--arc)}
+.exp-b .ex-x{display:none}
+.card.is-big .exp-b .ex-o{display:none}.card.is-big .exp-b .ex-x{display:inline-flex}
+.card.is-big .exp-b{background:var(--arc);border-color:var(--arc);color:var(--card)}
+@media (hover:hover) and (pointer:fine){.card .hd h2{cursor:zoom-in}.card.is-big .hd h2{cursor:zoom-out}}
+#big{position:fixed;inset:0;z-index:50;overflow-y:auto;background:rgba(8,8,10,.78);padding:28px 20px 40px;display:flex;justify-content:center;align-items:flex-start;overscroll-behavior:contain}
+#big[hidden]{display:none}
+#bigIn{--bz:calc(var(--z,1)*1.22);zoom:var(--bz);margin-block:auto;width:min(1000px,calc((100vw - 40px)/var(--bz)))}
+#bigIn .card{box-shadow:0 24px 60px -12px rgba(0,0,0,.55);animation:pop-big .22s ease-out}
+@keyframes pop-big{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.big-hold{border:1px dashed var(--line);border-radius:12px}
+body.big-on{overflow:hidden}
+@media (max-width:600px){#bigIn{--bz:var(--z,1)}#big{padding:12px 8px 24px}.exp-b{padding:6.3px}}
+@media (prefers-reduced-motion:reduce){#bigIn .card{animation:none}}
 @media (max-width:520px){.shot-b span{display:none}.shot-b{padding:7px 9px}}
-#shot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(4,10,16,.78)}
+#shot{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,8,10,.78)}
 .shot-in{max-width:min(920px,100%);max-height:100%;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .shot-in img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border:1px solid var(--line);border-radius:8px}
 .shot-in p{margin:10px 0;font-size:14px;color:var(--ink-2)}
@@ -312,13 +334,13 @@ a.cl:hover{color:var(--arc);border-bottom-color:var(--arc)}
 /* back to top: round button bottom-right, shows after you scroll down */
 .totop{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;
   width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--arc);
-  box-shadow:0 10px 24px -10px rgba(8,19,28,.55);cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s,border-color .15s}
+  box-shadow:0 10px 24px -10px rgba(14,14,16,.55);cursor:pointer;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .2s,transform .2s,border-color .15s}
 .totop.on{opacity:1;transform:none;pointer-events:auto}
 .totop:hover{border-color:var(--arc)}
 /* back-to-top: solid amber so it stands out (user: white one was hard to spot, 2026-11-22) */
 .totop{--on-arc:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .totop{--on-arc:#08131c}}
-:root[data-theme="dark"] .totop{--on-arc:#08131c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .totop{--on-arc:#111113}}
+:root[data-theme="dark"] .totop{--on-arc:#111113}
 .totop{background:var(--arc);color:var(--on-arc);border:0}
 .totop:hover{filter:brightness(1.08)}
 .totop:focus-visible{outline:2px solid var(--arc);outline-offset:3px}
@@ -433,6 +455,8 @@ a.cl:hover{color:var(--arc);border-bottom-color:var(--arc)}
     <p class="note">None of the flight numbers are checked against airline or Changi Airport Group figures. They are a careful estimate from public timetables, good for spotting trends, not for exact counts.</p>
   </section>
 </div>
+<div id="big" hidden><div id="bigIn" role="dialog" aria-modal="true" aria-label="Card, opened bigger"></div></div>
+
 <div id="shot" role="dialog" aria-modal="true" aria-label="Save as a picture" hidden>
   <div class="shot-in"><img id="shotImg" alt="Picture of the card">
     <p id="shotMsg">If Download does nothing, right-click (or press and hold) the picture and choose Save.</p>
@@ -3116,7 +3140,7 @@ $('jump').querySelectorAll('button').forEach(b=>{const t=$(b.dataset.j); if(!t||
 const CAM='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 function shotCard(card,name){
   const W=card.offsetWidth, pad=16, cap=30, H=card.offsetHeight+pad*2+cap, bs=getComputedStyle(document.body);
-  const c=card.cloneNode(true); c.querySelectorAll('.shot-b,.more').forEach(x=>x.remove()); c.querySelectorAll('.arrive').forEach(x=>x.classList.remove('arrive'));
+  const c=card.cloneNode(true); c.querySelectorAll('.shot-b,.exp-b,.more').forEach(x=>x.remove()); c.classList.remove('is-big'); c.querySelectorAll('.arrive').forEach(x=>x.classList.remove('arrive'));
   c.style.cssText+=';margin:0;animation:none;transform:none;opacity:1;filter:none';
   const hold=document.createElement('div'); hold.setAttribute('xmlns','http://www.w3.org/1999/xhtml');
   hold.style.cssText=`box-sizing:border-box;width:${W+pad*2}px;height:${H}px;padding:${pad}px;background:${bs.backgroundColor};color:${bs.color};font:${bs.font}`;
@@ -3135,6 +3159,24 @@ function shotCard(card,name){
 document.querySelectorAll('.card').forEach(card=>{const hd=card.querySelector('.hd'); if(!hd) return;
   const b=document.createElement('button'); b.type='button'; b.className='shot-b'; b.title='Save this card as a picture (for slides or reports)'; b.setAttribute('aria-label','Save this card as a picture'); b.innerHTML=CAM+'<span>Save picture</span>';
   b.onclick=()=>shotCard(card,(card.id||'card').replace(/Card$/,'')); hd.appendChild(b);});
+// ---------- expand a card: the card itself moves into a big overlay (keeps its buttons working), then goes back ----------
+const EXP='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.5 3.5l-5 5M3.5 16.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SHR='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+let bigCard=null, bigHold=null;
+function bigOpen(card){if(bigCard) bigClose();
+  bigHold=document.createElement('div'); bigHold.className='big-hold'; bigHold.style.height=card.offsetHeight+'px'; card.before(bigHold);
+  $('bigIn').appendChild(card); card.classList.add('is-big'); bigCard=card; $('big').hidden=false; $('big').scrollTop=0; document.body.classList.add('big-on');
+  const b=card.querySelector('.exp-b'); if(b){b.title='Close (Esc)'; b.setAttribute('aria-label','Close the bigger view'); b.focus({preventScroll:true});}}
+function bigClose(){if(!bigCard) return; const c=bigCard; bigCard=null; bigHold.replaceWith(c); bigHold=null; c.classList.remove('is-big');
+  $('big').hidden=true; document.body.classList.remove('big-on');
+  const b=c.querySelector('.exp-b'); if(b){b.title='Open this card bigger'; b.setAttribute('aria-label','Open this card bigger'); b.focus({preventScroll:true});}}
+document.querySelectorAll('.card').forEach(card=>{const hd=card.querySelector('.hd'); if(!hd) return;
+  const b=document.createElement('button'); b.type='button'; b.className='exp-b'; b.title='Open this card bigger'; b.setAttribute('aria-label','Open this card bigger');
+  b.innerHTML=`<i class="ex-o">${EXP}</i><i class="ex-x">${SHR}</i>`;
+  b.onclick=()=>bigCard===card?bigClose():bigOpen(card); hd.appendChild(b);
+  const h=hd.querySelector('h2'); if(h) h.addEventListener('click',e=>{if(e.target.closest('a,button')) return; bigCard===card?bigClose():bigOpen(card);});});
+$('big').onclick=e=>{if(e.target===$('big')) bigClose();};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&bigCard&&$('shot').hidden){e.stopImmediatePropagation(); bigClose();}},true);
 $('shotClose').onclick=()=>{$('shot').hidden=true;}; $('shot').onclick=e=>{if(e.target===$('shot')) $('shot').hidden=true;};
 addEventListener('keydown',e=>{if(e.key==='Escape') $('shot').hidden=true;});
 setTimeout(()=>$('wrap').classList.remove('go'),3800);

@@ -64,31 +64,34 @@
 </style>
 <style>
 :root{
-  --sea:#cfdce4; --land:#e3eaee; --china:#ffffff; --edge:#9db1bd;
-  --arc:#d9480f; --arc-dim:#c7a08a; --sg:#c8102e;
-  --ink:#0f2233; --ink-2:#3c4d59; --panel:rgba(255,255,255,.9); --line:#d3dde3;
-  --chip:#eef3f6; --chip-on:#0f2233; --chip-on-ink:#ffffff;
-  --shadow:0 10px 40px rgba(15,34,51,.14); --is-dark:0; --border-region:#3d5566; --border-prov:#7fa8bf;
+  --sea:#e1e1e4; --land:#f7f7f8; --china:#ffffff; --edge:#b9b9bf;
+  --arc:#5f2a7a; --arc-dim:#c2b3cb; --sg:#d0202e;
+  --ink:#1f1f23; --ink-2:#55555c; --panel:rgba(255,255,255,.93); --line:#dedee2;
+  --chip:#f0f0f2; --chip-on:#5f2a7a; --chip-on-ink:#ffffff;
+  --shadow:0 10px 40px rgba(20,20,24,.12); --is-dark:0; --border-region:#4b4b52; --border-prov:#a4a4ac;
   --r-south:#e8590c; --r-east:#1971c2; --r-southwest:#2b8a3e; --r-central:#c2255c; --r-north:#7048e8; --r-northeast:#0b7285; --r-northwest:#9c6b14; --r-connect:#7b8d99; --r-lost:#e03131;
+  --bg:#f2f2f3; --card:#ffffff; --arc-soft:#f1eaf5; --bar:#6d3a8a; --up:#2b8a3e; --down:#d0202e;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --sea:#08131c; --land:#12202b; --china:#24405a; --edge:#2e4b5e;
-    --arc:#ffb547; --arc-dim:#6d5a3a; --sg:#ff5364;
-    --ink:#e7eef3; --ink-2:#b0c0cb; --panel:rgba(12,24,34,.88); --line:#223a4a;
-    --chip:#172b39; --chip-on:#ffb547; --chip-on-ink:#08131c;
-    --shadow:0 10px 40px rgba(0,0,0,.45); --is-dark:1; --border-region:#9fb8c9; --border-prov:#5f93b5;
+    --sea:#111113; --land:#1c1c20; --china:#303036; --edge:#45454c;
+    --arc:#b78ad6; --arc-dim:#55456a; --sg:#ff4b55;
+    --ink:#f1f1f3; --ink-2:#b3b3ba; --panel:rgba(24,24,28,.9); --line:#2d2d33;
+    --chip:#242429; --bg:#111113; --card:#1a1a1e; --arc-soft:#2b2333; --bar:#9c74c4; --up:#69db7c; --down:#ff6b6b; --chip-on:#b78ad6; --chip-on-ink:#111113;
+    --shadow:0 10px 40px rgba(0,0,0,.5); --is-dark:1; --border-region:#b0b0b8; --border-prov:#7a7a84; color-scheme:dark;
     --r-south:#ff8c42; --r-east:#4dabf7; --r-southwest:#69db7c; --r-central:#f783ac; --r-north:#b197fc; --r-northeast:#3bc9db; --r-northwest:#e0b458; --r-connect:#8ba0ae; --r-lost:#ff6b6b;
   }
 }
 :root[data-theme="dark"]{
-  --sea:#08131c; --land:#12202b; --china:#24405a; --edge:#2e4b5e;
-  --arc:#ffb547; --arc-dim:#6d5a3a; --sg:#ff5364;
-  --ink:#e7eef3; --ink-2:#b0c0cb; --panel:rgba(12,24,34,.88); --line:#223a4a;
-  --chip:#172b39; --chip-on:#ffb547; --chip-on-ink:#08131c;
-  --shadow:0 10px 40px rgba(0,0,0,.45); --is-dark:1; --border-region:#9fb8c9; --border-prov:#5f93b5;
+  --sea:#111113; --land:#1c1c20; --china:#303036; --edge:#45454c;
+  --arc:#b78ad6; --arc-dim:#55456a; --sg:#ff4b55;
+  --ink:#f1f1f3; --ink-2:#b3b3ba; --panel:rgba(24,24,28,.9); --line:#2d2d33;
+  --chip:#242429; --bg:#111113; --card:#1a1a1e; --arc-soft:#2b2333; --bar:#9c74c4; --up:#69db7c; --down:#ff6b6b; --chip-on:#b78ad6; --chip-on-ink:#111113;
+  --shadow:0 10px 40px rgba(0,0,0,.5); --is-dark:1; --border-region:#b0b0b8; --border-prov:#7a7a84; color-scheme:dark;
     --r-south:#ff8c42; --r-east:#4dabf7; --r-southwest:#69db7c; --r-central:#f783ac; --r-north:#b197fc; --r-northeast:#3bc9db; --r-northwest:#e0b458; --r-connect:#8ba0ae; --r-lost:#ff6b6b;
 }
+/* thin purple + red band along the top of the page (Changi-style accent, 2026-12-04) */
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:4px;z-index:80;pointer-events:none;background:linear-gradient(90deg,#5f2a7a 0 82%,#d0202e 82%)}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--sea);color:var(--ink);font:15px/1.45 Barlow,system-ui,sans-serif;overflow:hidden}
@@ -445,7 +448,7 @@ body[data-side="right"] #helpCard{right:auto;left:16px}
 .fs-btn:active{transform:scale(.97)}
 .fs-btn:focus-visible{outline:2px solid var(--arc);outline-offset:3px}
 a.fs-btn{text-decoration:none}
-#fact,#ins{position:fixed;inset:0;z-index:20;background:rgba(8,19,28,.45);display:flex;justify-content:center;padding:16px;box-sizing:border-box}
+#fact,#ins{position:fixed;inset:0;z-index:20;background:rgba(14,14,16,.45);display:flex;justify-content:center;padding:16px;box-sizing:border-box}
 .fs-in{--fs-bg:var(--sea);width:min(1040px,100%);max-height:100%;overflow-y:auto;box-sizing:border-box;background:var(--fs-bg);color:var(--ink);
   border-radius:16px;box-shadow:var(--shadow);padding:22px 26px 18px}
 @supports (background:color-mix(in srgb,red,blue)){.fs-in{--fs-bg:color-mix(in srgb,var(--land) 60%,var(--sea))}}
@@ -521,6 +524,27 @@ a.fs-btn{text-decoration:none}
 .in-exp a{font-size:12px;color:var(--ink-2)}
 .in-note{font-size:12.5px;color:var(--ink-2);margin:10px 0 0}
 .in-full{margin-top:10px}
+/* expand one section of the fact sheet / insights: opens it on its own, bigger (desktop; phones already get swipe cards) (2026-12-04) */
+.fs-in section.has-exp{position:relative}
+.fs-in section.has-exp>h3{padding-right:37px;cursor:zoom-in}
+.exp-s{position:absolute;top:8px;right:8px;width:27px;height:27px;display:grid;place-items:center;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink-2);cursor:pointer;opacity:.75;transition:opacity .15s,color .15s,border-color .15s}
+.exp-s svg{width:14.4px;height:14.4px}
+.fs-in section:hover>.exp-s,.exp-s:focus-visible{opacity:1}
+.exp-s:hover{color:var(--arc);border-color:var(--arc)}
+.exp-s:focus-visible{outline:2px solid var(--arc);outline-offset:2px}
+.exp-s .ex-x{display:none}
+#big section.is-big>.exp-s{background:var(--arc);border-color:var(--arc);color:var(--fs-bg);opacity:1}
+#big section.is-big>.exp-s .ex-o{display:none}#big section.is-big>.exp-s .ex-x{display:block}
+#big section.is-big>h3{cursor:zoom-out}
+#big{position:fixed;inset:0;z-index:30;background:rgba(8,8,10,.72);display:flex;justify-content:center;align-items:center;padding:24px;box-sizing:border-box}
+#big[hidden]{display:none}
+#bigIn{width:min(1180px,100%)}
+#bigIn>section{margin:0;animation:pop-big .22s ease-out}
+@keyframes pop-big{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.big-hold{border:1px dashed var(--line);border-radius:10px;box-sizing:border-box}
+@media (max-width:760px){.exp-s{display:none}.fs-in section.has-exp>h3{padding-right:0;cursor:auto}}
+@media (prefers-reduced-motion:reduce){#bigIn>section{animation:none}}
+@media print{.exp-s{display:none!important}}
 .in-lead{font-size:15px;line-height:1.5;margin:4px 0 10px}
 .in-kstats{margin:8px 0 10px}
 .in-ks{display:block;margin-top:3px;font-size:12px;color:var(--ink-2)}
@@ -547,7 +571,7 @@ a.fs-btn{text-decoration:none}
   .in-row{grid-template-columns:92px 1fr 44px}
 }
 @media print{
-  html:root:not(#_){--ink:#0f2233;--ink-2:#3c4d59;--panel:#fff;--line:#d3dde3;--chip:#eef3f6;--arc:#d9480f}   /* always print light */
+  html:root:not(#_){--ink:#0f2233;--ink-2:#3c4d59;--panel:#fff;--line:#d3dde3;--chip:#eef3f6;--arc:#5f2a7a}   /* always print light */
   html,body{height:auto;overflow:visible;background:#fff}
   body>*:not(#fact):not(#ins){display:none!important}
   #fact,#ins{position:static;background:none;padding:0;display:block}
@@ -661,7 +685,7 @@ body #allFab:hover,body #dashFab:hover{transform:none;box-shadow:var(--shadow);b
 #shotBtn:hover{border-color:var(--arc);color:var(--arc)}
 #shotBtn:focus-visible{outline:2px solid var(--arc);outline-offset:2px}
 body[data-side="right"] #shotBtn{right:auto;left:16px}
-#shotBox{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(4,10,16,.78)}
+#shotBox{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:rgba(8,8,10,.78)}
 #shotBox[hidden]{display:none}
 .shot-in{max-width:min(940px,100%);max-height:100%;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .shot-in img{display:block;max-width:100%;max-height:62vh;margin:0 auto;border:1px solid var(--line);border-radius:8px}
@@ -732,9 +756,9 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
 .totop svg{width:20px;height:20px}
 /* back-to-top: solid amber so it stands out (user: white one was hard to spot, 2026-11-22) */
 .totop{--on-arc:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .totop{--on-arc:#08131c}}
-:root[data-theme="dark"] .totop{--on-arc:#08131c}
-#fact .totop,#ins .totop{background:var(--arc);color:var(--on-arc);border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 22px -6px rgba(8,19,28,.6)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .totop{--on-arc:#111113}}
+:root[data-theme="dark"] .totop{--on-arc:#111113}
+#fact .totop,#ins .totop{background:var(--arc);color:var(--on-arc);border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:0 8px 22px -6px rgba(14,14,16,.6)}
 #fact .totop:hover,#ins .totop:hover{filter:brightness(1.08)}
 #fact .totop:focus-visible,#ins .totop:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* desktop: docked inside the sheet — sticks to the bottom of the scrolling page, right-aligned, takes no space */
@@ -841,7 +865,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
       <div class="sec-b"><div class="cnt" id="cityCounts"></div><div class="list" id="list"></div></div>
     </section>
     <p class="src" id="srcLine"></p>
-    <p class="p-stamp">Last updated 1 Dec 2026, 10:56 am SGT</p>
+    <p class="p-stamp">Last updated 4 Dec 2026, 9:34 pm SGT</p>
   </div>
 </aside>
 <button id="showPanel" type="button" hidden>Show panel</button>
@@ -881,7 +905,8 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
 </div>
 <div id="fact" role="dialog" aria-modal="true" aria-label="Country fact sheet" hidden><div class="fs-in" id="factIn"></div></div>
 <div id="ins" role="dialog" aria-modal="true" aria-label="All-country insights" hidden><div class="fs-in" id="insIn"></div></div>
-<div id="stamp" title="When this map was last rebuilt with new data">Last updated 1 Dec 2026, 10:56 am SGT</div>
+<div id="big" hidden><div class="fs-in" id="bigIn" role="dialog" aria-modal="true" aria-label="Section, opened bigger"></div></div>
+<div id="stamp" title="When this map was last rebuilt with new data">Last updated 4 Dec 2026, 9:34 pm SGT</div>
 <div id="hint">drag to rotate · scroll to zoom · right-drag to pan · press / to search</div>
 <script>
 /**
@@ -4924,7 +4949,7 @@ bP.onclick=()=>{provBorders.visible=!provBorders.visible; provGLs.forEach(g=>g.m
  document.getElementById('shotBtn').onclick=()=>{
   renderer.render(scene,camera);
   const src=renderer.domElement, R=src.getBoundingClientRect(), k=src.width/R.width, cv=document.createElement('canvas'); cv.width=src.width; cv.height=src.height;
-  const x=cv.getContext('2d'), bg=css().getPropertyValue('--bg').trim()||'#08131c', ink=css().getPropertyValue('--ink').trim()||'#fff';
+  const x=cv.getContext('2d'), bg=css().getPropertyValue('--bg').trim()||'#111113', ink=css().getPropertyValue('--ink').trim()||'#fff';
   x.drawImage(src,0,0); x.textBaseline='middle'; x.lineJoin='round';
   document.querySelectorAll('#lineLabels .ll').forEach(el=>{if(el.style.display==='none') return; const es=getComputedStyle(el); if(!+es.opacity) return;
     [...el.childNodes].forEach(n=>{const st=n.nodeType===3?es:getComputedStyle(n), rg=document.createRange(); rg.selectNodeContents(n); const r=rg.getBoundingClientRect(); if(!r.width) return;
@@ -5457,6 +5482,33 @@ function enhanceTables(root){
   up.onclick=()=>{const el=src, y=el.scrollTop; el.scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>{if(el.scrollTop===y) el.scrollTo({top:0});},500);};
   new MutationObserver(()=>{if(box.parentElement.hidden) up.classList.remove('on');}).observe(box.parentElement,{attributes:true,attributeFilter:['hidden']});});
 addEventListener('resize',()=>['insIn','factIn'].forEach(id=>{const b=document.getElementById(id); if(b) enhanceTables(b);}));
+
+// ---------- desktop: expand one section of the fact sheet / insights into a big view; the section itself moves there, then back (2026-12-04) ----------
+{const bigEl=document.getElementById('big'), bigIn=document.getElementById('bigIn');
+ const EXP='<svg class="ex-o" viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3.5h4.5V8M8 16.5H3.5V12M16.5 3.5l-5 5M3.5 16.5l5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+   +'<svg class="ex-x" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+ let cur=null, hold=null;
+ const BZ=1.25;   // how much bigger than the page's own A−/A+ size
+ const open=sec=>{if(cur) close(); hold=document.createElement('div'); hold.className='big-hold'; hold.style.height=sec.offsetHeight+'px'; sec.before(hold);
+   bigIn.style.setProperty('--z',PAGE_Z*BZ); bigIn.appendChild(sec); sec.classList.add('is-big'); cur=sec; bigEl.hidden=false; bigIn.scrollTop=0;
+   const b=sec.querySelector(':scope>.exp-s'); if(b){b.title='Close (Esc)'; b.setAttribute('aria-label','Close the bigger view'); b.focus({preventScroll:true});}};
+ const close=()=>{if(!cur) return; const sec=cur; cur=null; hold.replaceWith(sec); hold=null; sec.classList.remove('is-big'); bigEl.hidden=true;
+   const b=sec.querySelector(':scope>.exp-s'); if(b){b.title='Open this part bigger'; b.setAttribute('aria-label','Open this part bigger'); b.focus({preventScroll:true});}};
+ const toggle=sec=>cur===sec?close():open(sec);
+ const addBtns=box=>box.querySelectorAll(':scope>section,:scope>.fs-grid>section,:scope>.cc-track>.cc-card>section,:scope>.cc-track>.cc-card>.fs-grid>section').forEach(sec=>{
+   if(!sec.querySelector(':scope>h3')||sec.querySelector(':scope>.exp-s')) return;
+   sec.classList.add('has-exp');
+   const b=document.createElement('button'); b.type='button'; b.className='exp-s'; b.title='Open this part bigger'; b.setAttribute('aria-label','Open this part bigger'); b.innerHTML=EXP;
+   b.onclick=e=>{e.stopPropagation(); toggle(sec);}; sec.prepend(b);});
+ ['insIn','factIn'].forEach(id=>{const box=document.getElementById(id); if(!box) return;
+   let t=0; new MutationObserver(()=>{cancelAnimationFrame(t); t=requestAnimationFrame(()=>addBtns(box));}).observe(box,{childList:true,subtree:true});
+   box.addEventListener('click',e=>{const h=e.target.closest('section.has-exp>h3'); if(!h||e.target.closest('a,button')||matchMedia('(max-width:760px)').matches) return; toggle(h.parentElement);});
+   // the sheet itself closing or being rebuilt: put the section back first
+   new MutationObserver(()=>{if(box.parentElement.hidden&&cur) close();}).observe(box.parentElement,{attributes:true,attributeFilter:['hidden']});});
+ bigIn.addEventListener('click',e=>{const h=e.target.closest('section.is-big>h3'); if(h&&!e.target.closest('a,button')) close();});
+ bigEl.addEventListener('click',e=>{if(e.target===bigEl) close();});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur){e.stopImmediatePropagation(); close();}},true);
+ addEventListener('resize',()=>{if(cur&&matchMedia('(max-width:760px)').matches) close();});}
 </script>
 
 </body>
