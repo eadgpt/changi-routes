@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Changi Routes Dashboard</title>
+<title>Changi Routes · Overview</title>
 <style>
 @font-face {
   font-family: 'Barlow';
@@ -414,7 +414,7 @@ body.big-on{overflow:hidden}
       </section>
 
       <section class="card" id="ivaCard">
-        <div class="hd"><h2>Visitors to Singapore <small id="ivaMonth"></small></h2></div>
+        <div class="hd"><h2>Visitors to Singapore <small id="ivaMonth"></small></h2><a class="btn sm" id="ivaLink" href="./#insights">Details →</a></div>
         <div id="iva"></div>
         <p class="srcl"><span class="tagq ok">Official</span><span>Singapore Tourism Board. Newest month read from STB's own STAN dashboard; older months fetched automatically from SingStat (the government statistics site), and the two are checked against each other.</span></p>
         <p class="note" id="ivaNext"></p>
@@ -2664,8 +2664,238 @@ const D={"countries":[{"name":"China","flag":"🇨🇳","slug":"china","date":"2
   "checked": "2026-11-24"
  }
 },"news":{
- "updated": "2026-11-15",
+ "updated": "2026-12-07",
  "items": [
+  {
+   "title": "South Korea Extends K-ETA Waiver Until 2028 as Singapore Flight Options Expand",
+   "url": "https://aviationa2z.com/index.php/2026/12/06/south-korea-extends-k-eta-waiver-until-2028-as-singapore-flight-options-expand/",
+   "src": "Aviation A2Z",
+   "date": "2026-12-06",
+   "tags": [
+    "South Korea"
+   ]
+  },
+  {
+   "title": "Singapore Airlines and Malaysia Airlines Join Forces for Cross-Airline Flight Changes",
+   "url": "https://aviationa2z.com/index.php/2026/12/06/sia-malaysia-airlines-shake-up-singapore-kl-flights-with-major-2027-deal/",
+   "src": "Aviation A2Z",
+   "date": "2026-12-06",
+   "tags": [
+    "Malaysia"
+   ]
+  },
+  {
+   "title": "Fewer budget airlines, higher fares? What Jetstar Airways' exit could mean for Singapore travellers",
+   "url": "https://www.channelnewsasia.com/singapore/jetstar-airways-budget-airlines-singapore-travellers-6607741",
+   "src": "CNA",
+   "date": "2026-12-06",
+   "tags": []
+  },
+  {
+   "title": "Battle for Seattle? Singapore Airlines cuts flights as Delta moves in",
+   "url": "https://mainlymiles.com/2026/12/06/battle-for-seattle-singapore-airlines-cuts-flights-as-delta-moves-in/",
+   "src": "Mainly Miles",
+   "date": "2026-12-06",
+   "tags": []
+  },
+  {
+   "title": "SIA, Malaysia Airlines to let eligible passengers switch to earlier flights across carriers on Singapore-KL route from 2027",
+   "url": "https://www.channelnewsasia.com/singapore/sia-malaysia-airlines-singapore-kl-flights-6606361",
+   "src": "CNA",
+   "date": "2026-12-05",
+   "tags": [
+    "Malaysia"
+   ]
+  },
+  {
+   "title": "Jetstar to Shut Down Singapore Routes as Australian Passengers Lose Key Connections",
+   "url": "https://aviationa2z.com/index.php/2026/12/05/jetstar-to-shut-down-singapore-routes-as-australian-passengers-lose-key-connections/",
+   "src": "Aviation A2Z",
+   "date": "2026-12-05",
+   "tags": [
+    "Indonesia"
+   ]
+  },
+  {
+   "title": "New 3-storey glasshouse with restaurants and event space to open at Changi Airport in 2028",
+   "url": "https://www.channelnewsasia.com/lifestyle/dining/1-conserva3-changi-airport-glasshouse-6604571",
+   "src": "CNA",
+   "date": "2026-12-04",
+   "tags": []
+  },
+  {
+   "title": "Singapore International Marathon organisers eye Platinum status with revamped route; plan future wheelchair category",
+   "url": "https://www.channelnewsasia.com/singapore/byd-singapore-international-marathon-eye-platinum-status-inclusivity-6604076",
+   "src": "CNA",
+   "date": "2026-12-04",
+   "tags": []
+  },
+  {
+   "title": "Aussie budget carrier Jetstar Airways to stop flights out of Singapore from mid-2027",
+   "url": "https://www.straitstimes.com/singapore/transport/aussie-budget-carrier-jetstar-airways-to-stop-flights-out-of-singapore-from-mid-2027",
+   "src": "Straits Times",
+   "date": "2026-12-04",
+   "tags": [
+    "Indonesia"
+   ]
+  },
+  {
+   "title": "Delta launching non-stop Singapore – Seattle flights",
+   "url": "https://mainlymiles.com/2026/12/03/delta-launching-non-stop-singapore-seattle-flights/",
+   "src": "Mainly Miles",
+   "date": "2026-12-03",
+   "tags": []
+  },
+  {
+   "title": "Delta expands Pacific offering with new daily non-stop flight to Singapore",
+   "url": "https://www.aerotime.aero/articles/delta-air-lines-pacific-network-daily-non-stop-flight-singapore",
+   "src": "AeroTime",
+   "date": "2026-12-03",
+   "tags": []
+  },
+  {
+   "title": "Delta to Launch New Seattle-Singapore Flights in Q4 2027",
+   "url": "https://aviationa2z.com/index.php/2026/12/03/delta-to-launch-new-seattle-singapore-flights-in-q4-2027/",
+   "src": "Aviation A2Z",
+   "date": "2026-12-03",
+   "tags": []
+  },
+  {
+   "title": "Singapore Airlines’ A350 ULRs will only fly to New York from May 2027",
+   "url": "https://mainlymiles.com/2026/12/02/singapore-airlines-a350-ulrs-will-only-fly-to-new-york-from-may-2027/",
+   "src": "Mainly Miles",
+   "date": "2026-12-02",
+   "tags": []
+  },
+  {
+   "title": "Contract awarded for TEL extension tunnels to Changi Airport T5, with work starting in Q2 2027",
+   "url": "https://www.straitstimes.com/singapore/transport/contract-awarded-for-tel-extension-tunnels-to-changi-airport-t5-works-start-in-q2-2027",
+   "src": "Straits Times",
+   "date": "2026-12-02",
+   "tags": []
+  },
+  {
+   "title": "Trinity Airways Plans A330neo Seoul – Singapore Flights in late-3Q27",
+   "url": "https://www.aeroroutes.com/eng/261130-tw3q27sin",
+   "src": "AeroRoutes",
+   "date": "2026-12-01",
+   "tags": [
+    "South Korea"
+   ]
+  },
+  {
+   "title": "Singapore Airlines backs Air India with up to US$936 million capital injection",
+   "url": "https://www.channelnewsasia.com/business/singapore-airlines-backs-air-india-capital-injection-6596331",
+   "src": "CNA",
+   "date": "2026-12-01",
+   "tags": [
+    "India"
+   ]
+  },
+  {
+   "title": "Singapore Airlines Adds 3 Amsterdam Flights, Increasing Capacity by 41%",
+   "url": "https://aviationa2z.com/index.php/2026/11/28/singapore-airlines-adds-3-amsterdam-flights-increasing-capacity-by-41/",
+   "src": "Aviation A2Z",
+   "date": "2026-11-28",
+   "tags": []
+  },
+  {
+   "title": "Singapore teen reportedly faints on plane in China, helped by two doctors on same flight",
+   "url": "https://www.straitstimes.com/singapore/singapore-teen-reportedly-faints-on-plane-in-china-helped-by-two-doctors-on-same-flight",
+   "src": "Straits Times",
+   "date": "2026-11-28",
+   "tags": [
+    "China"
+   ]
+  },
+  {
+   "title": "Singapore Airlines hikes Amsterdam flights in early 2027",
+   "url": "https://mainlymiles.com/2026/11/27/singapore-airlines-hikes-amsterdam-flights-in-early-2027/",
+   "src": "Mainly Miles",
+   "date": "2026-11-27",
+   "tags": []
+  },
+  {
+   "title": "The short-lived era of Singapore Airlines’ Boeing 757s",
+   "url": "https://mainlymiles.com/2026/11/26/short-lived-era-sia-boeing-757/",
+   "src": "Mainly Miles",
+   "date": "2026-11-26",
+   "tags": []
+  },
+  {
+   "title": "Thai Airways Adds Sixth Daily Singapore-Bangkok Flight in February 2027",
+   "url": "https://aviationa2z.com/index.php/2026/11/25/thai-airways-adds-sixth-daily-singapore-bangkok-flight-in-february-2027/",
+   "src": "Aviation A2Z",
+   "date": "2026-11-25",
+   "tags": [
+    "Thailand"
+   ]
+  },
+  {
+   "title": "Singapore Airlines lands at Western Sydney with PM Lawrence Wong on first flight",
+   "url": "https://www.aerotime.aero/articles/singapore-airlines-lands-at-western-sydney-with-pm-lawrence-wong-on-first-flight",
+   "src": "AeroTime",
+   "date": "2026-11-24",
+   "tags": []
+  },
+  {
+   "title": "Singapore strengthens global air links with new aviation agreements",
+   "url": "https://www.ttgasia.com/2026/11/24/singapore-strengthens-global-air-links-with-new-aviation-agreements/",
+   "src": "TTG Asia",
+   "date": "2026-11-24",
+   "tags": []
+  },
+  {
+   "title": "Delta’s Big Asia Comeback: Seattle-Singapore Flights Could Launch in 2027",
+   "url": "https://aviationa2z.com/index.php/2026/11/25/deltas-big-asia-comeback-seattle-singapore-flights-could-launch-in-2027/",
+   "src": "Aviation A2Z",
+   "date": "2026-11-24",
+   "tags": []
+  },
+  {
+   "title": "PM Wong to visit Australia for leaders’ meeting, arrive on inaugural SIA flight to new Sydney airport",
+   "url": "https://www.straitstimes.com/singapore/pm-wong-to-visit-australia-for-leaders-meeting-arrive-on-inaugural-sia-flight-to-new-sydney-airport",
+   "src": "Straits Times",
+   "date": "2026-11-22",
+   "tags": []
+  },
+  {
+   "title": "Singapore Airlines scales back Frankfurt and Munich flights in 2027",
+   "url": "https://mainlymiles.com/2026/11/20/singapore-airlines-scales-back-frankfurt-and-munich-flights-in-2027/",
+   "src": "Mainly Miles",
+   "date": "2026-11-20",
+   "tags": []
+  },
+  {
+   "title": "Air China Expands Singapore Flights in NW26",
+   "url": "https://www.aeroroutes.com/eng/261120-canw26sin",
+   "src": "AeroRoutes",
+   "date": "2026-11-20",
+   "tags": [
+    "China"
+   ]
+  },
+  {
+   "title": "SIA NS27 Melbourne Aircraft Changes – 19NOV26",
+   "url": "https://www.aeroroutes.com/eng/261119-sqns27mel",
+   "src": "AeroRoutes",
+   "date": "2026-11-19",
+   "tags": []
+  },
+  {
+   "title": "Emirates Beats Qatar Airways and Singapore Airlines in TIME’s 2027 Rankings",
+   "url": "https://aviationa2z.com/index.php/2026/11/19/emirates-beats-qatar-airways-and-singapore-airlines-in-times-2027-rankings/",
+   "src": "Aviation A2Z",
+   "date": "2026-11-19",
+   "tags": []
+  },
+  {
+   "title": "SIA logs 3.5% rise in October passenger traffic; sees ‘healthy’ demand for semiconductor shipments",
+   "url": "https://www.straitstimes.com/business/sia-logs-3-5-rise-in-october-passenger-traffic-sees-healthy-demand-for-semiconductor-shipments",
+   "src": "Straits Times",
+   "date": "2026-11-16",
+   "tags": []
+  },
   {
    "title": "Singapore Airlines Holds on to 777-300ER Fleet Amid Delivery Uncertainty",
    "url": "https://aviationa2z.com/index.php/2026/11/15/singapore-airlines-holds-on-to-777-300er-fleet-amid-delivery-uncertainty/",
@@ -2740,120 +2970,15 @@ const D={"countries":[{"name":"China","flag":"🇨🇳","slug":"china","date":"2
    "src": "Straits Times",
    "date": "2026-11-02",
    "tags": []
-  },
-  {
-   "title": "Singapore Airlines delays Dubai restart to March 2027 – a full year without flights",
-   "url": "https://mainlymiles.com/2026/10/31/singapore-airlines-delays-dubai-restart-to-march-2027/",
-   "src": "Mainly Miles",
-   "date": "2026-10-31",
-   "tags": []
-  },
-  {
-   "title": "SIA extends cancellation of Dubai flights to Feb 28",
-   "url": "https://www.channelnewsasia.com/singapore/sia-dubai-flights-cancelled-february-2027-6506341",
-   "src": "CNA",
-   "date": "2026-10-30",
-   "tags": []
-  },
-  {
-   "title": "Air China Increases Chongqing – Singapore Flights in 1Q27",
-   "url": "https://www.aeroroutes.com/eng/261030-ca1q27ckgsin",
-   "src": "AeroRoutes",
-   "date": "2026-10-30",
-   "tags": [
-    "China"
-   ]
-  },
-  {
-   "title": "Singapore Airlines makes Auckland A380 year-round",
-   "url": "https://mainlymiles.com/2026/10/27/singapore-airlines-makes-auckland-a380-year-round/",
-   "src": "Mainly Miles",
-   "date": "2026-10-27",
-   "tags": []
-  },
-  {
-   "title": "SIA NW27 Hong Kong Preliminary Aircraft Changes",
-   "url": "https://www.aeroroutes.com/eng/261026-sqnw27hkg",
-   "src": "AeroRoutes",
-   "date": "2026-10-26",
-   "tags": [
-    "Hong Kong"
-   ]
-  },
-  {
-   "title": "SIA NW27 London Gatwick Aircraft Changes – 25OCT26",
-   "url": "https://www.aeroroutes.com/eng/261026-sqnw27lgw",
-   "src": "AeroRoutes",
-   "date": "2026-10-26",
-   "tags": []
-  },
-  {
-   "title": "What are the busiest routes on the Singapore Airlines network?",
-   "url": "https://mainlymiles.com/2026/10/25/busiest-routes-sia-2026/",
-   "src": "Mainly Miles",
-   "date": "2026-10-25",
-   "tags": [
-    "Indonesia"
-   ]
-  },
-  {
-   "title": "Vietnam Airlines Adds Regular Da Nang – Singapore Service in NW26",
-   "url": "https://www.aeroroutes.com/eng/261023-vnnw26dadsin",
-   "src": "AeroRoutes",
-   "date": "2026-10-23",
-   "tags": [
-    "Vietnam"
-   ]
-  },
-  {
-   "title": "VietJet flights out of Changi unlikely to be affected despite carrier’s legal troubles: Experts",
-   "url": "https://www.straitstimes.com/singapore/transport/vietjet-flights-out-of-changi-unlikely-to-be-affected-despite-carriers-legal-troubles-experts",
-   "src": "Straits Times",
-   "date": "2026-10-23",
-   "tags": [
-    "Vietnam"
-   ]
-  },
-  {
-   "title": "Changi Airport Early Check-In: 42 airlines, up to 48 hours ahead",
-   "url": "https://mainlymiles.com/2026/10/10/changi-airport-early-check-in-42-airlines-up-to-48-hours-ahead/",
-   "src": "Mainly Miles",
-   "date": "2026-10-10",
-   "tags": []
-  },
-  {
-   "title": "Singapore Airlines pushes Riyadh launch back to March 2027",
-   "url": "https://mainlymiles.com/2026/10/08/singapore-airlines-pushes-riyadh-launch-back-to-march-2027/",
-   "src": "Mainly Miles",
-   "date": "2026-10-08",
-   "tags": []
-  },
-  {
-   "title": "Gulf Air launching Singapore – Kuala Lumpur ‘fifth freedom’ flights",
-   "url": "https://mainlymiles.com/2026/10/06/gulf-air-launching-singapore-kuala-lumpur-fifth-freedom-flights/",
-   "src": "Mainly Miles",
-   "date": "2026-10-06",
-   "tags": [
-    "Malaysia",
-    "Thailand"
-   ]
-  },
-  {
-   "title": "Where is Singapore Airlines flying its Boeing 737 MAX?",
-   "url": "https://mainlymiles.com/2026/10/02/where-is-sia-flying-its-737-max/",
-   "src": "Mainly Miles",
-   "date": "2026-10-02",
-   "tags": []
-  },
-  {
-   "title": "Singapore Airlines delays Dubai restart again, Riyadh now set to launch first",
-   "url": "https://mainlymiles.com/2026/10/01/singapore-airlines-delays-dubai-restart-again-riyadh-now-set-to-launch-first/",
-   "src": "Mainly Miles",
-   "date": "2026-10-01",
-   "tags": []
   }
  ]
 }};
+// This page is the Overview of the map: the map shows it in a frame (dashboard.html#in-map).
+// Opened on its own (old bookmarks), it hands over to the map's Overview so there is one app.
+const EMBED=parent!==window&&location.hash==='#in-map';
+if(parent===window){const L=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+  location.replace((location.protocol==='file:'?'index.html':L?'./':'https://eadgpt.github.io/changi-routes/')+'#overview');}
+const toMap=m=>{try{parent.postMessage(Object.assign({cc:1},m),'*');}catch(e){}};
 const NEWS_URL='https://eadgpt.github.io/changi-routes/news.json', IVA_URL='https://eadgpt.github.io/changi-routes/iva.json';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2874,7 +2999,7 @@ setZ(z); $('zIn').onclick=()=>setZ(z+.1); $('zOut').onclick=()=>setZ(z-.1);
 const THEMES=['auto','light','dark'], T_ICON={auto:'A',light:'☀',dark:'☾'}, T_TIP={auto:'Theme: follows your device',light:'Theme: light',dark:'Theme: dark'};
 let theme='auto'; try{theme=localStorage.getItem('cc_theme')||'auto'}catch(e){} if(!THEMES.includes(theme)) theme='auto';
 const setTheme=t=>{theme=t; if(t==='auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme',t);
-  const b=$('themeBtn'); b.textContent=T_ICON[t]; b.title=T_TIP[t]; b.setAttribute('aria-label',T_TIP[t]); try{localStorage.setItem('cc_theme',t)}catch(e){}};
+  const b=$('themeBtn'); b.textContent=T_ICON[t]; b.title=T_TIP[t]; b.setAttribute('aria-label',T_TIP[t]); try{localStorage.setItem('cc_theme',t)}catch(e){} if(EMBED) toMap({theme:t});};
 setTheme(theme);
 $('themeBtn').onclick=e=>{const next=THEMES[(THEMES.indexOf(theme)+1)%3];
   const swap=()=>{setTheme(next); if(window.HERO) HERO.repaint();};
@@ -2883,14 +3008,18 @@ $('themeBtn').onclick=e=>{const next=THEMES[(THEMES.indexOf(theme)+1)%3];
   const vt=document.startViewTransition(swap);
   vt.ready.then(()=>document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${R}px at ${x}px ${y}px)`]},
     {duration:750,easing:'cubic-bezier(.4,0,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{});};
+addEventListener('message',e=>{const m=e.data; if(!EMBED||e.source!==parent||!m||!m.cc) return; if(m.theme&&THEMES.includes(m.theme)&&m.theme!==theme){setTheme(m.theme); if(window.HERO) HERO.repaint();}});
 addEventListener('storage',e=>{if(e.key==='cc_theme'&&THEMES.includes(e.newValue)){setTheme(e.newValue); if(window.HERO) HERO.repaint();}});
 
 // links into the map: …/#japan opens the map on that country
 const LOCAL=/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
 const MAP_BASE=location.protocol==='file:'?'index.html':LOCAL?'./':'https://eadgpt.github.io/changi-routes/';
-const NEWTAB=!LOCAL&&location.protocol!=='file:'?' target="_blank" rel="noopener"':'';
-const mapHref=slug=>MAP_BASE+(slug?'#'+slug:'');
-$('mapLink').href=mapHref(''); $('insLink').href=mapHref('insights'); if(NEWTAB){$('insLink').target='_blank'; $('insLink').rel='noopener';} if(NEWTAB){$('mapLink').target='_blank'; $('mapLink').rel='noopener';}
+const NEWTAB=!EMBED&&!LOCAL&&location.protocol!=='file:'?' target="_blank" rel="noopener"':'';
+// inside the map, links become messages: #go-japan opens Japan on the map, #go-map just shows the map
+const mapHref=slug=>EMBED?'#go-'+(slug||'map'):MAP_BASE+(slug?'#'+slug:'');
+if(EMBED) document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#go-"]'); if(!a) return;
+  e.preventDefault(); const t=a.getAttribute('href').slice(4); toMap({go:t==='map'?'':t});});
+$('mapLink').href=mapHref(''); $('ivaLink').href=mapHref('insights'); if(NEWTAB){$('ivaLink').target='_blank'; $('ivaLink').rel='noopener';} $('insLink').href=mapHref('insights'); if(NEWTAB){$('insLink').target='_blank'; $('insLink').rel='noopener';} if(NEWTAB){$('mapLink').target='_blank'; $('mapLink').rel='noopener';}
 
 // ---------- flights, from the timetables ----------
 const wkRow=r=>{const [,perDay,perWeek,days]=r; if(perWeek) return perWeek; if(!perDay) return 0;
@@ -3207,6 +3336,7 @@ const get=u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject(r.
 const T0=performance.now(), afterIntro=f=>setTimeout(f,Math.max(0,2600-(performance.now()-T0)));   // let the opening play before swapping in fresh news
 get(NEWS_URL).then(n=>afterIntro(()=>{if(n&&n.items){seen=NEWS?new Set((NEWS.items||[]).map(i=>i.url)):null; firstNews=false; NEWS=n; $('newsList').classList.add('still'); renderNews(); renderStamp(); seen=null;}})).catch(()=>{});
 const mNo=k=>+String(k).slice(0,4)*12+MON.indexOf(String(k).slice(5));   // keep whichever copy has the newer month
+if(EMBED) toMap({ready:1});
 get(IVA_URL).then(v=>{if(v&&v.series&&!(IVA&&IVA.latest&&mNo(IVA.latest)>mNo(v.latest))){IVA=v; $('kpis').classList.add('still'); renderKpis(IVA); renderIva(IVA);}}).catch(()=>{});
 </script>
 

@@ -306,6 +306,10 @@ body[data-side="right"] #allFab{right:auto;left:16px}
 .ar-tip small{display:block;font-size:12px;opacity:.75}
 .ar-hint{margin:0;padding:8px 20px calc(14px + env(safe-area-inset-bottom,0px));font-size:13px;color:var(--ink-2);text-align:center}
 /* dashboard shortcut: amber pill above the round buttons so it stands out */
+/* Overview layer (dashboard.html in a frame), the front page of the map */
+#ovw{position:fixed;inset:0;z-index:40;background:var(--bg);padding:env(safe-area-inset-top,0px) 0 0}
+#ovw[hidden]{display:none}
+#ovw iframe{display:block;width:100%;height:100%;border:0;background:var(--bg);color-scheme:normal}
 #dashFab{position:fixed;right:16px;bottom:calc(190px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:6px;
   height:38px;padding:0 14px 0 11px;border-radius:999px;background:var(--arc);color:var(--chip-on-ink);text-decoration:none;
   font:600 14px/1 Barlow,sans-serif;box-shadow:0 4px 18px color-mix(in srgb,var(--arc) 45%,transparent);transition:transform .15s ease,box-shadow .15s ease}
@@ -778,7 +782,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
     <div class="eyebrow">SIN · Changi · Departures</div>
     <h1 id="h1"></h1>
     <div class="hstats" id="hstats"></div>
-    <button class="fs-btn" id="factBtn" type="button" title="Everything about this country on one page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6.2 8h4.6M6.2 10.5h4.6M6.2 13h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Country fact sheet<span class="fs-arr" aria-hidden="true">→</span></button><button class="fs-btn ins-btn" id="insBtn" type="button" title="Patterns across every country on the map" hidden>All-country insights<span class="fs-arr" aria-hidden="true">→</span></button><a class="fs-btn ins-btn" id="dashBtn" href="dashboard.html" title="Key numbers and the latest news on one page" hidden>Dashboard<span class="fs-arr" aria-hidden="true">→</span></a><button class="fs-btn ins-btn" id="allBtn" type="button" title="Every direct route from Changi, all countries at once" hidden>All routes<span class="fs-arr" aria-hidden="true">→</span></button>
+    <button class="fs-btn" id="factBtn" type="button" title="Everything about this country on one page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L13 5v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.5 1.5V5H13M6.2 8h4.6M6.2 10.5h4.6M6.2 13h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Country fact sheet<span class="fs-arr" aria-hidden="true">→</span></button><button class="fs-btn ins-btn" id="insBtn" type="button" title="Patterns across every country on the map" hidden>All-country insights<span class="fs-arr" aria-hidden="true">→</span></button><a class="fs-btn ins-btn" id="dashBtn" href="#overview" title="Key numbers and the latest news on one page" hidden>Overview<span class="fs-arr" aria-hidden="true">→</span></a><button class="fs-btn ins-btn" id="allBtn" type="button" title="Every direct route from Changi, all countries at once" hidden>All routes<span class="fs-arr" aria-hidden="true">→</span></button>
     <p class="sub" id="subLine"></p>
     <div class="p-news" id="pNews" hidden></div>
     <div id="compareHint" hidden>Tap another city to compare · <button class="link" id="cancelCmp" type="button">Cancel</button></div>
@@ -865,7 +869,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
       <div class="sec-b"><div class="cnt" id="cityCounts"></div><div class="list" id="list"></div></div>
     </section>
     <p class="src" id="srcLine"></p>
-    <p class="p-stamp">Last updated 4 Dec 2026, 9:34 pm SGT</p>
+    <p class="p-stamp">Last updated 8 Dec 2026, 10:39 am SGT</p>
   </div>
 </aside>
 <button id="showPanel" type="button" hidden>Show panel</button>
@@ -881,7 +885,8 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
   <div class="ar-tip" id="arTip" hidden></div>
   <p class="ar-hint" id="arHint">Drag to move, scroll or +/− to zoom in for more city names. Tap a city to open that country.</p>
 </div>
-<a id="dashFab" href="dashboard.html" title="Dashboard: key numbers and the latest news" aria-label="Open the dashboard" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Dashboard</span></a>
+<a id="dashFab" href="#overview" title="Overview: key numbers and the latest news" aria-label="Open the overview" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h6v8H3zM11 3h6v5h-6zM11 10h6v7h-6zM3 13h6v4H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Overview</span></a>
+<div id="ovw" role="dialog" aria-modal="true" aria-label="Overview" hidden><iframe id="ovwF" title="Changi Routes overview: key numbers and the latest news"></iframe></div>
 <button id="shotBtn" type="button" title="Save this map view as a picture (for slides or reports)" aria-label="Save the map as a picture"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5h3l1.2-2h5.6l1.2 2h3v9H3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="10" cy="10.8" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
 <div id="shotBox" role="dialog" aria-modal="true" aria-label="Save the map as a picture" hidden>
   <div class="shot-in"><img id="shotImg" alt="Picture of the map">
@@ -906,7 +911,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
 <div id="fact" role="dialog" aria-modal="true" aria-label="Country fact sheet" hidden><div class="fs-in" id="factIn"></div></div>
 <div id="ins" role="dialog" aria-modal="true" aria-label="All-country insights" hidden><div class="fs-in" id="insIn"></div></div>
 <div id="big" hidden><div class="fs-in" id="bigIn" role="dialog" aria-modal="true" aria-label="Section, opened bigger"></div></div>
-<div id="stamp" title="When this map was last rebuilt with new data">Last updated 4 Dec 2026, 9:34 pm SGT</div>
+<div id="stamp" title="When this map was last rebuilt with new data">Last updated 8 Dec 2026, 10:39 am SGT</div>
 <div id="hint">drag to rotate · scroll to zoom · right-drag to pan · press / to search</div>
 <script>
 /**
@@ -4843,8 +4848,10 @@ function setTheme(t){themeMode=t;
   themeBtn.textContent=THEME_ICON[t]; themeBtn.title=THEME_TIP[t]; themeBtn.setAttribute('aria-label',THEME_TIP[t]);
   try{localStorage.setItem('cc_theme',t);}catch(e){}
   if(window.themeReady) applyTheme();   // map colours follow once the scene exists
+  if(window.OVW) OVW.send({theme:t});   // the overview page follows the same theme
 }
 themeBtn.onclick=()=>setTheme(THEMES[(THEMES.indexOf(themeMode)+1)%3]);
+window.MAPTHEME={get:()=>themeMode,set:setTheme};   // for the overview frame
 const helpBtn=document.getElementById('helpBtn'), helpCard=document.getElementById('helpCard');
 helpBtn.onclick=()=>{helpCard.hidden=!helpCard.hidden; helpBtn.setAttribute('aria-pressed',String(!helpCard.hidden));};
 document.getElementById('helpClose').onclick=()=>{helpCard.hidden=true; helpBtn.setAttribute('aria-pressed','false');};
@@ -5133,7 +5140,7 @@ placeDetail(); render(); requestAnimationFrame(tick); panelNews(CFG);
  // a link like …/#japan (from the dashboard) wins over the remembered country
  const fromHash=()=>COUNTRIES.findIndex(c=>c.cfg.slug==='changi-'+location.hash.slice(1).toLowerCase());
  if(fromHash()>=0) first=fromHash();
- if(START_HASH==='#insights') setTimeout(()=>{const b=document.getElementById('insBtn'); if(b&&!b.hidden) b.click();},0);   // dashboard's "Full insights" link
+ if(START_HASH==='#insights') setTimeout(()=>{const b=document.getElementById('insBtn'); if(b&&!b.hidden) b.click();},0);   // a …/#insights link
  addEventListener('hashchange',()=>{const k=fromHash(); if(k>=0) loadCountry(k);
    else if(location.hash==='#insights'){const b=document.getElementById('insBtn'); if(b&&!b.hidden) b.click();}});
  loadCountry(first);}
@@ -5242,7 +5249,7 @@ function insightsPage(){
   soon.sort((a,b)=>a.d<b.d?-1:1);
   const timeHTML=()=>`<section><h3>Routes dropped, by half-year</h3>${halves.map(h=>one(byHalf[h],maxH,'var(--r-lost)',h,byHalf[h])).join('')}
       <p class="src">When the last flight on each dropped route left Changi (2024 onward).</p>
-      ${soon.length?`<h3 style="margin-top:12px">Starting soon</h3><ul class="fs-chg">${soon.map(x=>`<li class="up">▲ ${x.flag} ${x.t} <span>${fm(x.d)}</span></li>`).join('')}</ul>`:''}</section>`;
+      </section>`;
   const col={sg:'var(--arc)',hm:'var(--r-southwest)',ot:'var(--r-connect)',bud:'var(--r-east)'};
   const tile=(v,k,cls='')=>`<div class="fs-tile ${cls}"><b>${v}</b><span>${k}</span></div>`;
   const sorted=[...C].sort((a,b)=>b.tot-a.tot);
@@ -5253,20 +5260,12 @@ function insightsPage(){
   const fd=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
   const latest=COUNTRIES.map(c=>c.cfg.dataDate).filter(Boolean).sort().pop();
   return `<div class="fs-top"><div><div class="eyebrow">Insights · SIN Changi → ${C.length} countries</div>
-      <h2>What the map tells us</h2><p class="fs-sub">Patterns across every flight on this map, plus what airport experts say. Numbers work themselves out from the latest timetables (${fd(latest)}).</p></div>
+      <h2>What the map tells us</h2><p class="fs-sub">Patterns across every flight on this map, plus what airport experts say. Key numbers, news, what's changing and travel rules are on the <button class="link" id="insOvw" type="button">Overview</button>. Numbers work themselves out from the latest timetables (${fd(latest)}).</p></div>
       <div class="fs-act"><button class="btn fs-z" data-z="-1" type="button" title="Smaller text" aria-label="Smaller text">A−</button><button class="btn fs-z" data-z="1" type="button" title="Bigger text" aria-label="Bigger text">A+</button><button class="btn" id="insPrint" type="button">Print / save PDF</button><button class="x" id="insClose" type="button" aria-label="Close">×</button></div></div>
     <section class="in-full in-top" id="insIva"><h3>Visitors to Singapore</h3><p class="in-note">Loading…</p></section>
     ${outboundHTML()}
-    ${(I.rules||[]).length?`<section class="in-full"><h3>Travel rules to know <span class="src">refreshed by hand once a month · last checked ${fd(I.checked)}</span></h3><ul class="fs-chg in-rules">${I.rules.map(r=>{const c=C.find(x=>x.name.toLowerCase().includes(r.country.toLowerCase())); return `<li><b>${c?c.flag+' ':''}${r.country}</b> ${r.text} <a href="${r.url}" target="_blank" rel="noopener">${r.src} ↗</a></li>`;}).join('')}</ul></section>`:''}
-    <section class="in-full in-top" id="insNews"><h3>Latest headlines <span class="src">collected automatically every day</span></h3><p class="in-note">Loading…</p></section>
-    <section class="in-full in-tilehd"><h3>The map in eight numbers <span class="src">the ${C.length} countries on this map · timetables checked ${fd(COUNTRIES.map(c=>c.cfg.dataDate).sort().pop())}</span></h3>
-      <p class="in-note">Totals for every direct Changi flight to the countries on this map. <b>Routes dropped</b> (red) = routes airlines stopped flying since 2024. <b>Airports with no direct flight</b> (grey) = airports in these countries you can only reach by changing planes. Countries not on the map are left out; the dashboard has the whole-of-Changi totals.</p></section>
-    <div class="fs-tiles">
-      ${tile(T.tot.toLocaleString(),'flights a week')}${tile(cityCount,'airports with direct flights')}${tile(allAir.size,'airlines flying')}${tile(pct(T.sg,T.tot)+'%','flown by Singapore Airlines + Scoot')}
-      ${tile(pct(T.bud,T.tot)+'%','flown by budget airlines')}${tile(C.reduce((t,c)=>t+c.solo.length,0),'cities with only one airline')}${tile(allLost.length,'routes dropped','lost')}${tile(C.reduce((t,c)=>t+c.gaps.length,0),'airports with no direct flight','grey')}
-    </div>
     <section class="in-full"><h3>What the numbers say <span class="src">written automatically from the data</span></h3><ul class="in-say">${say.map(x=>`<li>${x}</li>`).join('')}</ul></section>
-    <div class="fs-grid in-full">${trendHTML}${timeHTML()}</div>
+    ${timeHTML().replace('<section>','<section class="in-full">')}
     <div class="fs-grid in-full">
       <section><h3>Who flies to each country</h3>${sorted.map(stack).join('')}
         <div class="in-key"><span><i style="background:${col.sg}"></i>Singapore Airlines + Scoot</span><span><i style="background:${col.hm}"></i>That country's airlines</span><span><i style="background:${col.ot}"></i>Other airlines</span></div>
@@ -5290,8 +5289,7 @@ function insightsPage(){
 }
 {const insEl=document.getElementById('ins'), insIn=document.getElementById('insIn'), insBtn=document.getElementById('insBtn');
  if(COUNTRIES.length>1){insBtn.hidden=false;
-   ['dashBtn','dashFab'].forEach(id=>{const db=document.getElementById(id); db.hidden=false;
-     if(!/github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)&&location.protocol!=='file:'){db.href='https://eadgpt.github.io/changi-routes/dashboard.html'; db.target='_blank'; db.rel='noopener';}});
+   ['dashBtn','dashFab'].forEach(id=>{const db=document.getElementById(id); db.hidden=false; db.onclick=e=>{e.preventDefault(); OVW.open();};});
    const close=()=>{insEl.hidden=true; insBtn.focus({preventScroll:true});};
    const loadIva=()=>{const box=document.getElementById('insIva'); if(!box) return;
      getIva().then(v=>{const S=v.series||{}, L=v.latest, y=+L.slice(0,4), m=L.slice(5);
@@ -5337,14 +5335,37 @@ function insightsPage(){
        box.innerHTML=`<h3>Latest headlines <span class="src">collected automatically every day · updated ${fd(n.updated)}</span></h3>`+(items.length?`<ul class="fs-chg in-news">${items.map(i=>`<li><span class="in-nd">${fd(i.date)}</span> <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a> <span class="in-ns">${esc(i.src)}</span>${(i.tags||[]).map(t=>` <span class="fs-tag soon">${esc(t)}</span>`).join('')}</li>`).join('')}</ul>`:'<p class="in-note">No Changi route news in the last few months.</p>')
          +'<p class="src">Headlines from free news feeds (CNA, Mainly Miles, AeroRoutes and others), picked by keyword — not checked by a person. Tap to read the full story.</p>';
      }).catch(()=>{box.innerHTML='<h3>Latest headlines</h3><p class="in-note">Daily headlines show on the public site (eadgpt.github.io/changi-routes). They could not load here.</p>';});};
-   insBtn.onclick=()=>{insIn.innerHTML=insightsPage(); insEl.hidden=false; insIn.scrollTop=0; wireZoom(insIn); cardView(insIn); loadNews(); loadIva();
+   insBtn.onclick=()=>{insIn.innerHTML=insightsPage(); insEl.hidden=false; insIn.scrollTop=0; wireZoom(insIn); cardView(insIn); loadIva();
+     const ob=document.getElementById('insOvw'); if(ob) ob.onclick=()=>{close(); OVW.open();};
      document.getElementById('insClose').onclick=close; document.getElementById('insPrint').onclick=()=>print();
      document.getElementById('insClose').focus();};
    insEl.onclick=e=>{if(e.target===insEl) close();};
    addEventListener('keydown',e=>{if(e.key==='Escape'&&!insEl.hidden) close();});}}
 
 
-// ---------- All routes: every country's lines on one picture (network.js, same as the dashboard banner) ----------
+// ---------- Overview: the one-page summary (dashboard.html, built from the same data) opens first, over the map ----------
+// It sits in a frame on top of the map. Its links talk to the map with postMessage: {go:'japan'} opens a country,
+// {go:'insights'} opens Insights, {go:''} just shows the map, {theme:'dark'} keeps both pages on the same theme.
+window.OVW=(()=>{const el=document.getElementById('ovw'), fr=document.getElementById('ovwF'); let loaded=false;
+  const TH=['auto','light','dark'], curT=()=>{if(window.MAPTHEME) return MAPTHEME.get(); let t='auto'; try{t=localStorage.getItem('cc_theme')||'auto';}catch(e){} return TH.includes(t)?t:'auto';};
+  const send=m=>{try{if(loaded&&fr.contentWindow) fr.contentWindow.postMessage(Object.assign({cc:1},m),'*');}catch(e){}};
+  const open=()=>{if(!loaded){loaded=true; fr.src='dashboard.html#in-map';} el.hidden=false; document.body.classList.add('ovw-on'); send({theme:curT()}); try{fr.focus();}catch(e){}};
+  const close=()=>{if(el.hidden) return; el.hidden=true; document.body.classList.remove('ovw-on');
+    if(location.hash==='#overview') try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}};
+  addEventListener('message',e=>{const m=e.data; if(!loaded||e.source!==fr.contentWindow||!m||!m.cc) return;
+    if(m.ready) send({theme:curT()});
+    if(m.theme&&TH.includes(m.theme)&&m.theme!==curT()&&window.MAPTHEME) MAPTHEME.set(m.theme);
+    if(m.go!==undefined){close(); const to=String(m.go);
+      if(to==='insights'){const b=document.getElementById('insBtn'); if(b&&!b.hidden) b.click();}
+      else if(to==='all'){const b=document.getElementById('allFab'); if(b&&!b.hidden) b.click();}
+      else if(to){const k=COUNTRIES.findIndex(c=>c.cfg.slug==='changi-'+to); if(k>=0) loadCountry(k);}}});
+  addEventListener('hashchange',()=>{if(location.hash==='#overview') open();});
+  return {open,close,send};})();
+// the overview is the front page, unless the link asks for something on the map (…/#japan, #insights, #all, #map)
+{const h=START_HASH.slice(1).toLowerCase(), deep=h&&h!=='overview'&&(['insights','all','map'].includes(h)||COUNTRIES.some(c=>c.cfg.slug==='changi-'+h));
+ if(COUNTRIES.length>1&&!deep) OVW.open();}
+
+// ---------- All routes: every country's lines on one picture (network.js, same as the overview banner) ----------
 if(COUNTRIES.length>1){
   const el=document.getElementById('allR'), btns=['allBtn','allFab'].map(id=>document.getElementById(id));
   const wkOf=r=>{const [,perDay,perWeek,days]=r; if(perWeek) return perWeek; if(!perDay) return 0;

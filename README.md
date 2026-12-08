@@ -1,22 +1,24 @@
-# Changi route maps — shared engine
+# Changi Routes
 
-One engine, one map per country. Datasets live in `data/*.json`; the page code is shared.
+Live site: https://eadgpt.github.io/changi-routes/
 
-- `template_body.html` — the map + panel code (reads a `CFG` dataset)
-- `head.html` — styles, fonts, light + dark colours
-- `geo.json` — country shapes for the region
-- `data/china.json`, `data/indonesia.json`, `data/vietnam.json` — cities, airports, timetables, regions, camera
-- `build.py` — `python3 build.py` builds every dataset plus the combined map; `python3 build.py vietnam` builds one
-- outputs: `changi-<country>.html` (online), `changi-<country>-offline.html` (works with no internet), `upload/` (GitHub Pages)
-- `archive/ChangiChinaFlights/` — the old standalone China map, kept for reference only
+An interactive map of direct flights from Singapore Changi to nine countries in Asia (China, Hong Kong, Japan,
+Korea, Thailand, Malaysia, Indonesia, the Philippines and Vietnam), with one front page that sums it all up.
 
-Timetables come from flightsfrom.com, read through a real browser (curl and plain fetches get 403).
+## What's in this repo
 
-## Combined map
-`python3 build.py` also writes `index.html` (online) and `changi-routes-offline.html`: all three countries in one page
-with China / Indonesia / Vietnam buttons. The engine boots per country (`loadCountry` → `boot(cfg, lines)`), so switching
-tears the scene down and rebuilds it.
+| File | What it is |
+| --- | --- |
+| `index.html` | The app: the map, every country's routes, and the Insights page. Self-contained, works offline. |
+| `dashboard.html` | The **Overview**: key numbers, the latest news, visitors to Singapore, route changes and travel rules. The map opens it first, as its front page. Opened on its own, it sends you to `index.html#overview`. |
+| `news.py` → `news.json` | Aviation headlines, collected every morning. |
+| `iva.py` → `iva.json` | Visitor arrivals to Singapore (SingStat), checked every morning. |
+| `.github/workflows/news.yml` | The daily robot that runs both scripts and commits the two JSON files. |
 
-## Publishing
-`upload/` holds the self-contained files for GitHub Pages: `index.html` is the combined map, and each
-`changi-<country>.html` is a single-country page. Upload them with `upload/README.md`.
+## Links
+
+- `…/changi-routes/` opens the Overview.
+- `…/changi-routes/#japan` (or any country) opens that country on the map.
+- `…/changi-routes/#insights` opens Insights; `#all` shows every route at once; `#map` skips the Overview.
+
+The flight timetables are rebuilt once a month from the source files kept offline; only the built pages live here.
