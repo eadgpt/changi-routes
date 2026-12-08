@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "items": [
+  {
+   "title": "Changi’s new service lets arriving passengers leave airport without collecting checked bags",
+   "url": "https://www.straitstimes.com/business/changis-new-service-lets-arriving-passengers-leave-airport-without-collecting-checked-bags",
+   "src": "Straits Times",
+   "date": "2026-12-08",
+   "tags": []
+  },
   {
    "title": "South Korea Extends K-ETA Waiver Until 2028 as Singapore Flight Options Expand",
    "url": "https://aviationa2z.com/index.php/2026/12/06/south-korea-extends-k-eta-waiver-until-2028-as-singapore-flight-options-expand/",
@@ -297,13 +304,6 @@
    "url": "https://www.straitstimes.com/singapore/scoot-extends-middle-east-flight-cancellations-to-february-2027",
    "src": "Straits Times",
    "date": "2026-11-03",
-   "tags": []
-  },
-  {
-   "title": "Some airlines hit by disruption to self-service check-in kiosks at Changi Airport",
-   "url": "https://www.straitstimes.com/singapore/some-airlines-hit-by-self-service-check-in-kiosk-disruption-at-changi-airport",
-   "src": "Straits Times",
-   "date": "2026-11-02",
    "tags": []
   }
  ]
