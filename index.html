@@ -442,15 +442,15 @@ body[data-side="right"] #helpCard{right:auto;left:16px}
 }
 
 /* fact sheet button + page */
-/* the panel's page buttons (fact sheet, insights, overview, all routes): one look for all, filled purple, easy to spot */
-.fs-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));grid-auto-rows:1fr;gap:8px;margin-top:10px}
-.fs-row .fs-btn{justify-content:center;text-align:center}
-.fs-btn{display:inline-flex;align-items:center;gap:7px;min-height:36px;border:0;background:var(--arc);color:var(--chip-on-ink);
-  border-radius:999px;padding:7px 15px 7px 13px;font:600 14.5px/1.1 Barlow,sans-serif;letter-spacing:.01em;cursor:pointer;
-  box-shadow:0 1px 6px color-mix(in srgb,var(--arc) 30%,transparent);transition:transform .15s ease,box-shadow .15s ease}
-.fs-btn svg{width:16px;height:16px;flex-shrink:0}
+/* the panel's page buttons (fact sheet, insights, overview, all routes): one look for all, light purple tint */
+.fs-row{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;gap:6px;margin-top:9px}
+.fs-btn{box-sizing:border-box;display:inline-flex;align-items:center;gap:5px;min-height:28px;border:1px solid color-mix(in srgb,var(--arc) 40%,transparent);
+  background:color-mix(in srgb,var(--arc) 13%,transparent);color:var(--arc);
+  border-radius:999px;padding:4px 11px 4px 9px;font:600 13px/1.1 Barlow,sans-serif;cursor:pointer;
+  transition:transform .15s ease,background .15s ease}
+.fs-btn svg{width:14px;height:14px;flex-shrink:0}
 .fs-btn .fs-arr{transition:transform .15s ease}
-.fs-btn:hover{box-shadow:0 4px 16px color-mix(in srgb,var(--arc) 50%,transparent)}
+.fs-btn:hover{background:color-mix(in srgb,var(--arc) 22%,transparent)}
 .fs-btn:hover .fs-arr{transform:translateX(3px)}
 .fs-btn:active{transform:scale(.97)}
 .fs-btn:focus-visible{outline:2px solid var(--arc);outline-offset:3px}
@@ -871,7 +871,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
       <div class="sec-b"><div class="cnt" id="cityCounts"></div><div class="list" id="list"></div></div>
     </section>
     <p class="src" id="srcLine"></p>
-    <p class="p-stamp">Last updated 8 Dec 2026, 11:20 am SGT</p>
+    <p class="p-stamp">Last updated 8 Dec 2026, 11:25 am SGT</p>
   </div>
 </aside>
 <button id="showPanel" type="button" hidden>Show panel</button>
@@ -913,7 +913,7 @@ body[data-side="right"] #shotBtn{right:auto;left:16px}
 <div id="fact" role="dialog" aria-modal="true" aria-label="Country fact sheet" hidden><div class="fs-in" id="factIn"></div></div>
 <div id="ins" role="dialog" aria-modal="true" aria-label="All-country insights" hidden><div class="fs-in" id="insIn"></div></div>
 <div id="big" hidden><div class="fs-in" id="bigIn" role="dialog" aria-modal="true" aria-label="Section, opened bigger"></div></div>
-<div id="stamp" title="When this map was last rebuilt with new data">Last updated 8 Dec 2026, 11:20 am SGT</div>
+<div id="stamp" title="When this map was last rebuilt with new data">Last updated 8 Dec 2026, 11:25 am SGT</div>
 <div id="hint">drag to rotate · scroll to zoom · right-drag to pan · press / to search</div>
 <script>
 /**
