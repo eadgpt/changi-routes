@@ -1,9 +1,30 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "items": [
+  {
+   "title": "Changi Airport Introduces a New Way to Travel Luggage-Free Across Singapore",
+   "url": "https://aviationa2z.com/index.php/2026/12/09/changi-airport-introduces-a-new-way-to-travel-luggage-free-across-singapore/",
+   "src": "Aviation A2Z",
+   "date": "2026-12-09",
+   "tags": []
+  },
   {
    "title": "Changi’s new service lets arriving passengers leave airport without collecting checked bags",
    "url": "https://www.straitstimes.com/business/changis-new-service-lets-arriving-passengers-leave-airport-without-collecting-checked-bags",
+   "src": "Straits Times",
+   "date": "2026-12-08",
+   "tags": []
+  },
+  {
+   "title": "Changi Airport launches service allowing travellers to skip baggage collection",
+   "url": "https://www.channelnewsasia.com/singapore/changi-airport-arrive-go-baggage-luggage-delivery-hotel-6634181",
+   "src": "CNA",
+   "date": "2026-12-08",
+   "tags": []
+  },
+  {
+   "title": "Changi Airport’s new baggage delivery service lets arriving passengers skip waiting at belt",
+   "url": "https://www.straitstimes.com/business/changi-airports-new-baggage-delivery-service-lets-arriving-passengers-skip-waiting-at-the-belt",
    "src": "Straits Times",
    "date": "2026-12-08",
    "tags": []
@@ -280,30 +301,6 @@
    "url": "https://www.aeroroutes.com/eng/261106-qfnw27lhr",
    "src": "AeroRoutes",
    "date": "2026-11-06",
-   "tags": []
-  },
-  {
-   "title": "THAI Boosts KL / Singapore Flights From Feb 2027",
-   "url": "https://www.aeroroutes.com/eng/261106-tgfeb27sea",
-   "src": "AeroRoutes",
-   "date": "2026-11-06",
-   "tags": [
-    "Malaysia",
-    "Thailand"
-   ]
-  },
-  {
-   "title": "Singapore Airlines Moves Dubai Resumption to March 2027",
-   "url": "https://www.aeroroutes.com/eng/261102-sqnw26dxb",
-   "src": "AeroRoutes",
-   "date": "2026-11-03",
-   "tags": []
-  },
-  {
-   "title": "Scoot extends Middle East flight cancellations to February 2027",
-   "url": "https://www.straitstimes.com/singapore/scoot-extends-middle-east-flight-cancellations-to-february-2027",
-   "src": "Straits Times",
-   "date": "2026-11-03",
    "tags": []
   }
  ]
