@@ -1,6 +1,27 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "items": [
+  {
+   "title": "Changi Airport Group hit by cybersecurity incident; personal data of about 1.7 million passengers stolen",
+   "url": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+   "src": "CNA",
+   "date": "2026-12-10",
+   "tags": []
+  },
+  {
+   "title": "CNA Now: Changi Airport Group, James Cook University hit by cybersecurity breaches, plus other news as it happens",
+   "url": "https://www.channelnewsasia.com/singapore/cna-now-dec-10-live-blog-6650116",
+   "src": "CNA",
+   "date": "2026-12-10",
+   "tags": []
+  },
+  {
+   "title": "Changi Airport Group probing cyberattack; passport information of 1.7m passengers exposed",
+   "url": "https://www.straitstimes.com/singapore/changi-airport-group-probing-cyberattack-passport-info-of-1-7m-passengers-exposed",
+   "src": "Straits Times",
+   "date": "2026-12-10",
+   "tags": []
+  },
   {
    "title": "Changi Airport Introduces a New Way to Travel Luggage-Free Across Singapore",
    "url": "https://aviationa2z.com/index.php/2026/12/09/changi-airport-introduces-a-new-way-to-travel-luggage-free-across-singapore/",
@@ -280,27 +301,6 @@
    "url": "https://www.channelnewsasia.com/business/singapore-airlines-sia-results-profit-h1-2026-6542611",
    "src": "CNA",
    "date": "2026-11-11",
-   "tags": []
-  },
-  {
-   "title": "Singapore Airlines Will No Longer Fly A380 to This European City",
-   "url": "https://aviationa2z.com/index.php/2026/11/10/singapore-airlines-will-no-longer-fly-a380-to-this-european-city/",
-   "src": "Aviation A2Z",
-   "date": "2026-11-10",
-   "tags": []
-  },
-  {
-   "title": "Singapore Airlines pulls A380 off Frankfurt for summer 2027",
-   "url": "https://mainlymiles.com/2026/11/08/singapore-airlines-pulls-a380-off-frankfurt-for-summer-2027/",
-   "src": "Mainly Miles",
-   "date": "2026-11-08",
-   "tags": []
-  },
-  {
-   "title": "Qantas NW27 Singapore / London Flight Number Changes",
-   "url": "https://www.aeroroutes.com/eng/261106-qfnw27lhr",
-   "src": "AeroRoutes",
-   "date": "2026-11-06",
    "tags": []
   }
  ]
