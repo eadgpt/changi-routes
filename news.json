@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "items": [
+  {
+   "title": "Etihad March 2027 Singapore Aircraft Changes",
+   "url": "https://www.aeroroutes.com/eng/261222-eymar27sin",
+   "src": "AeroRoutes",
+   "date": "2026-12-22",
+   "tags": [
+    "Japan"
+   ]
+  },
+  {
+   "title": "Air Canada Adds Singapore Airlines Osaka Codeshare in 1Q27",
+   "url": "https://www.aeroroutes.com/eng/261222-acsqcodeshare",
+   "src": "AeroRoutes",
+   "date": "2026-12-22",
+   "tags": [
+    "Japan"
+   ]
+  },
   {
    "title": "Singapore unveils first of 20 F-35 fighter jets in US, aircrew training to begin in 2027",
    "url": "https://www.channelnewsasia.com/singapore/singapore-rsaf-f35b-fighter-jet-rollout-6726561",
@@ -289,22 +307,6 @@
    "url": "https://mainlymiles.com/2026/11/26/short-lived-era-sia-boeing-757/",
    "src": "Mainly Miles",
    "date": "2026-11-26",
-   "tags": []
-  },
-  {
-   "title": "Thai Airways Adds Sixth Daily Singapore-Bangkok Flight in February 2027",
-   "url": "https://aviationa2z.com/index.php/2026/11/25/thai-airways-adds-sixth-daily-singapore-bangkok-flight-in-february-2027/",
-   "src": "Aviation A2Z",
-   "date": "2026-11-25",
-   "tags": [
-    "Thailand"
-   ]
-  },
-  {
-   "title": "Singapore Airlines lands at Western Sydney with PM Lawrence Wong on first flight",
-   "url": "https://www.aerotime.aero/articles/singapore-airlines-lands-at-western-sydney-with-pm-lawrence-wong-on-first-flight",
-   "src": "AeroTime",
-   "date": "2026-11-24",
    "tags": []
   }
  ]
