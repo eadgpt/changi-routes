@@ -1,6 +1,29 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "items": [
+  {
+   "title": "SIA, Scoot to ban power banks above 100Wh on board flights from Jan 1",
+   "url": "https://www.channelnewsasia.com/singapore/power-banks-100wh-sia-scoot-flights-ban-6739206",
+   "src": "CNA",
+   "date": "2026-12-28",
+   "tags": []
+  },
+  {
+   "title": "HSBC offering S$120 off Singapore Airlines flights",
+   "url": "https://mainlymiles.com/2026/12/28/hsbc-offering-120-off-singapore-airlines-flights/",
+   "src": "Mainly Miles",
+   "date": "2026-12-28",
+   "tags": [
+    "China"
+   ]
+  },
+  {
+   "title": "Hogwarts magic takes flight on Singapore Cable Car",
+   "url": "https://www.ttgasia.com/2026/12/28/hogwarts-magic-takes-flight-on-singapore-cable-car/",
+   "src": "TTG Asia",
+   "date": "2026-12-28",
+   "tags": []
+  },
   {
    "title": "SIA flight to Delhi returns to Singapore due to landing gear door issue",
    "url": "https://www.channelnewsasia.com/singapore/sia-flight-delhi-returns-singapore-due-landing-gear-door-issue-6736996",
@@ -287,29 +310,6 @@
    "tags": [
     "India"
    ]
-  },
-  {
-   "title": "Singapore Airlines Adds 3 Amsterdam Flights, Increasing Capacity by 41%",
-   "url": "https://aviationa2z.com/index.php/2026/11/28/singapore-airlines-adds-3-amsterdam-flights-increasing-capacity-by-41/",
-   "src": "Aviation A2Z",
-   "date": "2026-11-28",
-   "tags": []
-  },
-  {
-   "title": "Singapore teen reportedly faints on plane in China, helped by two doctors on same flight",
-   "url": "https://www.straitstimes.com/singapore/singapore-teen-reportedly-faints-on-plane-in-china-helped-by-two-doctors-on-same-flight",
-   "src": "Straits Times",
-   "date": "2026-11-28",
-   "tags": [
-    "China"
-   ]
-  },
-  {
-   "title": "Singapore Airlines hikes Amsterdam flights in early 2027",
-   "url": "https://mainlymiles.com/2026/11/27/singapore-airlines-hikes-amsterdam-flights-in-early-2027/",
-   "src": "Mainly Miles",
-   "date": "2026-11-27",
-   "tags": []
   }
  ]
 }
