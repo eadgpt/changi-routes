@@ -17,6 +17,7 @@ API = 'https://tablebuilder.singstat.gov.sg/api/table/tabledata/{}?limit=5000&of
 MONTHS = 25   # enough for this month vs the same month last year, and both years' Jan-to-date
 MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 OUT = Path(__file__).parent / 'iva.json'
+RENAMED = {'Mainland China': 'China'}   # SingStat's new names (since late 2026) -> the names the page uses
 
 def table(tid):
     """Every row of a SingStat table; it sends at most 5,000 numbers per request, so read page by page."""
@@ -41,6 +42,7 @@ arr = table('M550001')
 series, regions, countries = {}, [], []
 for row in arr['row']:
     name, depth = row['rowText'].strip(), row['seriesNo'].count('.')
+    name = RENAMED.get(name, name)
     if depth == 0: series['Total'] = months(row)
     elif name.startswith('Other Markets'): continue
     elif depth == 1: regions.append(name); series[name] = months(row)
